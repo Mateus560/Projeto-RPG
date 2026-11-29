@@ -1,6 +1,9 @@
 import classes from "../../data/classes.js";
 import { calcularStatusBase } from "../domain/status.js";
-import { limitarRecursoAtual } from "../domain/recursos.js";
+import { 
+    limitarRecursoAtual,
+    alterarRecurso
+ } from "../domain/recursos.js";
 import { lerFichaSalva, gravarDadosFicha } from "../services/ficha-storage.js";
 import {
     adicionarHabilidade,
@@ -36,10 +39,34 @@ function inicializarPontosDeEsforco(ficha) {
         gravarDadosFicha({
             recursos: {
                 ...fichaAtual.recursos,
-                pe: campoPE.value
+                pe: campoPE.value,
             }
         });
     });
+    document
+        .getElementById("diminuir-pe")
+        .addEventListener("click", () => {
+            const fichaAtual = lerFichaSalva();
+            alterarRecurso("pe-atual", -1);
+            gravarDadosFicha({
+                recursos: {
+                    ...fichaAtual.recursos,
+                    pe: campoPE.value,
+                }
+            })
+        });
+    document
+        .getElementById("aumentar-pe")
+        .addEventListener("click", () => {
+            const fichaAtual = lerFichaSalva();
+            alterarRecurso("pe-atual", 1)
+            gravarDadosFicha({
+                recursos: {
+                    ...fichaAtual.recursos,
+                    pe: campoPE.value,
+                }
+            })
+        });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

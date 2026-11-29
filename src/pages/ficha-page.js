@@ -134,18 +134,6 @@ function vincularEventosDaFicha() {
         await importarFicha(arquivoFicha.files[0]);
         arquivoFicha.value = "";
     });
-
-    obterElemento("abrir-habilidades")?.addEventListener("click", () => {
-        gravarDadosFicha(coletarFicha());
-    });
-
-    obterElemento("abrir-inventario")?.addEventListener("click", () => {
-        gravarDadosFicha(coletarFicha());
-    });
-
-    obterElemento("abrir-anotacoes")?.addEventListener("click", () => {
-        gravarDadosFicha(coletarFicha());
-    });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
