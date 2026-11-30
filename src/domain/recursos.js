@@ -13,6 +13,10 @@ export function alterarRecurso(id, valor) {
         (Number(input.value) || 0) + Number(valor || 0),
         Number(maximoElemento.textContent) || 0
     );
+
+    input.dispatchEvent(
+        new Event("input", {bubbles: true})
+    );
 }
 
 function limitarValorRecurso(valor, maximo) {

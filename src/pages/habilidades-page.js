@@ -43,29 +43,16 @@ function inicializarPontosDeEsforco(ficha) {
             }
         });
     });
+    
     document
         .getElementById("diminuir-pe")
         .addEventListener("click", () => {
-            const fichaAtual = lerFichaSalva();
             alterarRecurso("pe-atual", -1);
-            gravarDadosFicha({
-                recursos: {
-                    ...fichaAtual.recursos,
-                    pe: campoPE.value,
-                }
-            })
         });
     document
         .getElementById("aumentar-pe")
         .addEventListener("click", () => {
-            const fichaAtual = lerFichaSalva();
             alterarRecurso("pe-atual", 1)
-            gravarDadosFicha({
-                recursos: {
-                    ...fichaAtual.recursos,
-                    pe: campoPE.value,
-                }
-            })
         });
 }
 

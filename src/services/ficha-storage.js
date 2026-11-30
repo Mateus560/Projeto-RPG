@@ -25,8 +25,19 @@ export function gravarFicha(ficha) {
 
 export function gravarDadosFicha(dados) {
     const fichaAtual = lerFichaSalva() || {};
-    const fichaAtualizada = { ...fichaAtual, ...dados };
+    const fichaAtualizada = { 
+        ...fichaAtual,
+        ...dados,
+        atributos: {
+            ...fichaAtual.atributos,
+            ...dados.atributos
+        },
 
+        recursos: {
+            ...fichaAtual.recursos,
+            ...dados.recursos
+        }
+    };
     gravarFicha(fichaAtualizada);
     return fichaAtualizada;
 }
