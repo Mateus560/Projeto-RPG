@@ -51,6 +51,28 @@ function preencherAtributo(id) {
     }
 }
 
+function preencherEpeem() {
+    const campo = obterElemento("epeem");
+    if (!campo) return;
+
+    campo.replaceChildren();
+
+    for (let valor = 0; valor <= 95; valor += 5) {
+        const option = document.createElement("option");
+
+        option.value = valor;
+        option.textContent = valor;
+
+        campo.appendChild(option);
+    }
+
+    const opcaoFinal = document.createElement("option");
+    opcaoFinal.value = 99;
+    opcaoFinal.textContent = 99;
+
+    campo.appendChild(opcaoFinal);
+}
+
 function inicializarListas() {
     preencherLista("lista-pericias-disponiveis", periciasDisponiveis);
     preencherLista("lista-classes", Object.keys(classes));
@@ -59,6 +81,8 @@ function inicializarListas() {
 
     ["forca", "agilidade", "resistencia", "conhecimento", "influencia"]
         .forEach(preencherAtributo);
+    
+        preencherEpeem();
 }
 
 function salvarCamposPrincipaisAutomaticamente(evento) {
@@ -103,8 +127,9 @@ function vincularEventosDaFicha() {
     obterElemento("alma").addEventListener("change", atualizarAlma);
     obterElemento("origem").addEventListener("change", () => carregarPericiasOrigem());
     obterElemento("classe").addEventListener("change", atualizarTrilhasDaClasse);
-
-    ["epeem", "resistencia", "influencia"].forEach(id =>
+    obterElemento("epeem").addEventListener("change", calcularStatus);
+    
+    ["resistencia", "influencia"].forEach(id =>
         obterElemento(id).addEventListener("input", calcularStatus)
     );
     obterElemento("conhecimento").addEventListener("input", criarSlotsPericias);
