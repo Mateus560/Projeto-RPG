@@ -128,6 +128,7 @@ function vincularEventosDaFicha() {
     obterElemento("origem").addEventListener("change", () => carregarPericiasOrigem());
     obterElemento("classe").addEventListener("change", atualizarTrilhasDaClasse);
     obterElemento("epeem").addEventListener("change", calcularStatus);
+    obterElemento("trilha").addEventListener("change", calcularStatus);
     
     ["resistencia", "influencia"].forEach(id =>
         obterElemento(id).addEventListener("input", calcularStatus)

@@ -79,8 +79,17 @@ const classes = {
                     {
                         epeem: 10,
                         nome: "Casca Grossa",
-                        descricao: "Você recebe +2 PV por 5% de EPEEM que possuir, além disso pode usar RES como atributo base para rolagens de ataque e recebe treinamento em Fortificação, ou se já for treinado, recebe +2 na perícia."
+                        descricao: "Você recebe +2 PV por 5% de EPEEM que possuir, além disso pode usar RES como atributo base para rolagens de ataque e recebe treinamento em Fortificação, ou se já for treinado, recebe +2 na perícia.",
+                        modificadores: [
+                            {
+                                recurso: "vida",
+                                tipo: "por-epeem",
+                                valor: 2,
+                                intervalo: 5
+                            }
+                        ],
                     },
+                    
 
                     {
                         epeem: 25,
